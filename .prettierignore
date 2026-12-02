@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+coverage
+apps/api/data/catalog.json
+apps/api/drizzle
+packages/engine/test/legacy
+e2e/test-results
+e2e/playwright-report
+apps/api/data/catalog-grid.json
