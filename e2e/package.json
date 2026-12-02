@@ -1,0 +1,10 @@
+{
+  "name": "@beatmatcher/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@beatmatcher/shared": "workspace:*",
+    "@playwright/test": "^1.65.1"
+  }
+}
