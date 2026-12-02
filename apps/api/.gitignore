@@ -1,0 +1,4 @@
+# Embedded PGlite database (PGLITE_DIR default) — anchored so src/ code is never ignored
+/data/pglite/
+# Audio files (MEDIA_DIR default)
+/media/

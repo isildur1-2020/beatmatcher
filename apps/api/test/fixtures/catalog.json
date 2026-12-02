@@ -1,0 +1,26 @@
+[
+  {
+    "file": "//media.example.test/audio/alpha.mp3",
+    "bpm": 120,
+    "category": "Drum",
+    "title": "Alpha Drum"
+  },
+  {
+    "file": "//media.example.test/audio/bravo.mp3",
+    "bpm": 124,
+    "category": "Drum",
+    "title": " bravo drum "
+  },
+  {
+    "file": "//media.example.test/audio/charlie.mp3",
+    "bpm": 122,
+    "category": "Arpeggio",
+    "title": "Charlie Arp"
+  },
+  {
+    "file": "//media.example.test/audio/delta.mp3",
+    "bpm": 130,
+    "category": "Drum",
+    "title": "Delta Drum"
+  }
+]

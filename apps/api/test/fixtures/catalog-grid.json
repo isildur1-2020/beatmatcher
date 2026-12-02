@@ -1,0 +1,9 @@
+{
+  "description": "Test fixture: alpha verified, bravo corrected (non-integer BPM), charlie doubtful, delta not analysed.",
+  "generatedAt": "2026-12-02",
+  "tracks": {
+    "alpha.mp3": { "bpm": 120, "beatOffsetMs": 0, "gridStatus": "verified" },
+    "bravo.mp3": { "bpm": 123.991, "beatOffsetMs": 15, "gridStatus": "corrected" },
+    "charlie.mp3": { "bpm": 122, "beatOffsetMs": 3, "gridStatus": "doubtful" }
+  }
+}

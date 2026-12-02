@@ -1,0 +1,41 @@
+{
+  "name": "beatmatcher",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @beatmatcher/api --filter @beatmatcher/web dev",
+    "dev:db": "docker compose -f compose.yaml -f compose.dev.yaml up -d db",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit:*",
+    "test:integration": "vitest run --project integration:*",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm --filter @beatmatcher/e2e exec playwright test",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "deploy:local": "scripts/local-deploy.sh start",
+    "deploy:local:stop": "scripts/local-deploy.sh stop",
+    "deploy:local:status": "scripts/local-deploy.sh status"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fast-check": "^4.11.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,8 @@
+# Development helper: only the database runs in Docker, the apps run locally with hot reload.
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d db
+#   DATABASE_URL=postgres://beatmatcher:<POSTGRES_PASSWORD>@localhost:5432/beatmatcher pnpm dev
+# (Without Docker at all, the API falls back to an embedded PGlite database — see README.)
+services:
+  db:
+    ports:
+      - '5432:5432'

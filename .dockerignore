@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/coverage
+.git
+.github
+.idea
+.vscode
+.env
+.env.*
+!.env.example
+apps/api/media
+apps/api/data/pglite
+apps/api/.env
+e2e/test-results
+e2e/playwright-report
+**/*.log

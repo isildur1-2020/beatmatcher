@@ -1,0 +1,2 @@
+ALTER TABLE "tracks" ADD COLUMN "grid_status" text DEFAULT 'unchecked' NOT NULL;--> statement-breakpoint
+ALTER TABLE "tracks" ADD CONSTRAINT "tracks_grid_status_check" CHECK ("tracks"."grid_status" in ('unchecked', 'verified', 'corrected', 'doubtful'));

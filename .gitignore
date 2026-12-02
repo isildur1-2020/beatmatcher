@@ -1,7 +1,21 @@
-.idea
-audio/
+node_modules/
+dist/
+coverage/
+.idea/
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
-ENV/
-download_audio/cache
-download_audio/mp3s
+*.log
+.env
+.env.*
+!.env.example
 
+# runtime data
+data/media/
+apps/api/media/
+
+# playwright
+e2e/test-results/
+e2e/playwright-report/
+e2e/.cache/
+.local-deploy/
