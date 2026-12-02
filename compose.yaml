@@ -1,0 +1,57 @@
+# Production-like stack:  cp .env.example .env  &&  docker compose up -d --build
+# Then open http://localhost:8080 (game) and http://localhost:8080/admin (admin panel).
+name: beatmatcher
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: beatmatcher
+      POSTGRES_USER: beatmatcher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U beatmatcher -d beatmatcher']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      DATABASE_URL: postgres://beatmatcher:${POSTGRES_PASSWORD}@db:5432/beatmatcher
+      ADMIN_MASTER_KEY: ${ADMIN_MASTER_KEY:?Set ADMIN_MASTER_KEY in .env}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      MEDIA_DIR: /data/media
+      MEDIA_SYNC_ON_BOOT: ${MEDIA_SYNC_ON_BOOT:-true}
+      SEED_CATALOG: ${SEED_CATALOG:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: 'true'
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - media:/data/media
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - '${WEB_PORT:-8080}:80'
+    volumes:
+      - media:/srv/media:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  media:
