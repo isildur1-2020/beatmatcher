@@ -78,6 +78,20 @@ docker compose -f compose.yaml -f compose.dev.yaml up -d db
 DATABASE_URL=postgres://beatmatcher:<POSTGRES_PASSWORD>@localhost:5432/beatmatcher pnpm dev
 ```
 
+## Producción (beatmatcher.spacify.mx)
+
+Servidor `217.15.170.201`, repo en `/opt/beatmatcher`, stack de `docker compose` publicado solo en
+`127.0.0.1:8090` (`WEB_PORT=127.0.0.1:8090` en `.env`) detrás del nginx del servidor con SSL de
+certbot ([`deploy/nginx-beatmatcher.spacify.mx.conf`](deploy/nginx-beatmatcher.spacify.mx.conf)).
+El `.env` del servidor (claves y `COOKIE_SECURE=true`) no está en git.
+
+- **Automático**: cada push a `main` con el CI en verde dispara `.github/workflows/deploy.yml`, que
+  entra por SSH y ejecuta `scripts/deploy-prod.sh` (`git pull` + `docker compose up -d --build`).
+  También se puede lanzar a mano desde la pestaña Actions.
+- **Manual** en el servidor: `scripts/deploy-prod.sh`.
+- Secrets del repo: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`. La clave
+  está restringida en `authorized_keys` a ejecutar solo `scripts/deploy-prod.sh`.
+
 ## Panel de administración
 
 1. **Temas**: busca y filtra, escucha, edita título/BPM/categoría/offset del primer beat, activa o
