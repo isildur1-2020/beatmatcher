@@ -19,7 +19,7 @@
     "test:integration": "vitest run --project integration:*",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "test:e2e": "pnpm --filter @beatmatcher/e2e exec playwright test",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "deploy:local": "scripts/local-deploy.sh start",
     "deploy:local:stop": "scripts/local-deploy.sh stop",
